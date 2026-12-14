@@ -1,36 +1,18 @@
-# 📚 Mi Biblioteca — Boss Final Next.js
+# Mi biblioteca
+ 
+Mi proyecto final del módulo 6 de Next.js. Es una web con una lista de libros y puedes ver cada uno por separado
 
-Catálogo muy sencillo de libros hecho con **Next.js 16 (App Router)**, **JavaScript** y **Tailwind CSS**.
-
-## Cómo ejecutarlo
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run test:run   # tests con Vitest
-```
-
-## Qué hay
-
-| Fichero | Qué hace |
-|---------|----------|
-| `src/lib/libros.js` | Los datos (un array de libros) y la función `buscarLibro(slug)` |
-| `src/lib/libros.test.js` | Tests con Vitest de `buscarLibro`: libro que existe, que no existe, slug vacío y mayúsculas |
-| `src/app/layout.jsx` | Layout raíz |
-| `src/app/page.jsx` | `/`: lista de libros (Server Component) |
-| `src/app/libros/[slug]/page.jsx` | `/libros/[slug]`: detalle de un libro (ruta dinámica). Si no existe, llama a `notFound()` |
-| `src/app/not-found.jsx` | Página 404 |
-| `src/app/error.jsx` | Página de error (`'use client'`) |
-| `src/app/api/libros/route.js` | API: `GET /api/libros` devuelve los libros en JSON (200) |
-| `src/components/ContarLibros.jsx` | Componente de cliente (`'use client'`, porque usa `useState` y `onClick`) que hace `fetch("/api/libros")` y muestra cuántos libros hay |
-
+Y se abre en http://localhost:3000
+ 
 ## Uso de IA
+ 
+-Prompt: ayudame a estructurar la web para saber cuales son todos los archivos que necesito para organizar mi aplicacion de la forma mas eficiente.
 
-> ✏️ **BORRADOR: reescríbelo con tus palabras.**
+## Autopsia
 
-Usé Claude como ayuda. Le pedí un proyecto muy sencillo, en JavaScript y usando solo lo que aparece en los apuntes. Después escribí el código a mano para entender cada línea.
-
-Correcciones:
-
-- `create-next-app` activó Cache Components por defecto y lo quité de `next.config.mjs`, como indican los apuntes.
-- La primera versión era demasiado compleja y la simplifiqué.
+- La IA me recomendo validar el formulario con Zod y al final decidimos quitarlo. Primero me propuso usar Zod en la API para validar los libros nuevos. Al ver que era algo mas sencillo opte por comprender bien que es lo que estaba construyendo antes de empezar a crear castillos de codigo.
+ 
+## Web
+ 
+https://mi-biblioteca-ochre.vercel.app
+ 
