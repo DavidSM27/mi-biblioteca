@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 Mi Biblioteca — Boss Final Next.js
 
-## Getting Started
+Catálogo muy sencillo de libros hecho con **Next.js 16 (App Router)**, **JavaScript** y **Tailwind CSS**.
 
-First, run the development server:
+## Cómo ejecutarlo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run test:run   # tests con Vitest
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Qué hay
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Fichero | Qué hace |
+|---------|----------|
+| `src/lib/libros.js` | Los datos (un array de libros) y la función `buscarLibro(slug)` |
+| `src/lib/libros.test.js` | Tests con Vitest de `buscarLibro`: libro que existe, que no existe, slug vacío y mayúsculas |
+| `src/app/layout.jsx` | Layout raíz |
+| `src/app/page.jsx` | `/`: lista de libros (Server Component) |
+| `src/app/libros/[slug]/page.jsx` | `/libros/[slug]`: detalle de un libro (ruta dinámica). Si no existe, llama a `notFound()` |
+| `src/app/not-found.jsx` | Página 404 |
+| `src/app/error.jsx` | Página de error (`'use client'`) |
+| `src/app/api/libros/route.js` | API: `GET /api/libros` devuelve los libros en JSON (200) |
+| `src/components/ContarLibros.jsx` | Componente de cliente (`'use client'`, porque usa `useState` y `onClick`) que hace `fetch("/api/libros")` y muestra cuántos libros hay |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Uso de IA
 
-## Learn More
+> ✏️ **BORRADOR: reescríbelo con tus palabras.**
 
-To learn more about Next.js, take a look at the following resources:
+Usé Claude como ayuda. Le pedí un proyecto muy sencillo, en JavaScript y usando solo lo que aparece en los apuntes. Después escribí el código a mano para entender cada línea.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Correcciones:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `create-next-app` activó Cache Components por defecto y lo quité de `next.config.mjs`, como indican los apuntes.
+- La primera versión era demasiado compleja y la simplifiqué.
