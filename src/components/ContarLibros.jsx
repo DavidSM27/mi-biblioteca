@@ -12,14 +12,18 @@ export default function ContarLibros() {
   }
 
   return (
-    <div>
+    <div className="space-y-2">
       <button
         onClick={contar}
-        className="rounded bg-blue-700 px-4 py-2 text-white"
+        className="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-white hover:bg-blue-800"
       >
         Contar libros con la API
       </button>
-      {total !== null && <p>Hay {total} libros en la biblioteca.</p>}
+      {total !== null && (
+        <p className="font-medium text-green-700">
+          Hay {total} libros en la biblioteca.
+        </p>
+      )}
     </div>
   );
 }
