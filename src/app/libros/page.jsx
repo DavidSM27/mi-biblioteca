@@ -1,20 +1,10 @@
-// Pagina "/libros": la lista de todos los libros
-// es un serer lee los libros directamente del array
-// no usa useEffect ni useState
 import Link from "next/link";
 import { libros } from "@/lib/libros";
-
-//forzamos el renderizado dinamico en cada peticion
-// sin esto, next.js genera la lista una vez en el build y los libros
-// nuevos que se creen con el formulario no aparecerian
-export const dynamic = "force-dynamic";
 
 export default function LibrosPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Todos los libros ({libros.length})</h1>
-
-      {libros.length === 0 && <p>Todavía no hay libros.</p>}
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {libros.map((libro) => (
