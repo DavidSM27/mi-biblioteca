@@ -1,18 +1,15 @@
 // Pagina "/libros": la lista de todos los libros
-// es un server coponent  y es async: pide los datos en el servidor con await
+// es un serer lee los libros directamente del array
 // no usa useEffect ni useState
 import Link from "next/link";
-import { obtenerLibros } from "@lib/libros";
-import FormularioLibro from "@/components/FormularioLibro";
+import { libros } from "@/lib/libros";
 
 //forzamos el renderizado dinamico en cada peticion
 // sin esto, next.js genera la lista una vez en el build y los libros
 // nuevos que se creen con el formulario no aparecerian
 export const dynamic = "force-dynamic";
 
-export default async function LibrosPage() {
-  const libros = await obtenerLibros();
-
+export default function LibrosPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Todos los libros ({libros.length})</h1>
@@ -34,9 +31,6 @@ export default async function LibrosPage() {
           </li>
         ))}
       </ul>
-
-      {/* Componente de CLIENTE: el formulario necesita estado y eventos */}
-      <FormularioLibro />
     </div>
   );
 }
